@@ -1,0 +1,6 @@
+id,name,date_joined,age,is_active,salary
+USR-101A,Alice Johnson,2024-01-15,28,yes,75000.50
+USR-102B,Bob Smith,2023-11-20,35,no,62300.00
+USR-103C,Charlie Davis,2025-03-01,42,yes,89150.75
+USR-104D,Diana Prince,2022-08-10,31,yes,94000.25
+USR-105E,Evan Wright,2024-06-05,24,no,48500.00
