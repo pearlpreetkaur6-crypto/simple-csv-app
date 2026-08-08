@@ -38,12 +38,12 @@ simple-csv-app/
 └── sample.csv                    # Sample dataset
 ```
 
-## How to Run the Application (2 Terminals)
+## How to Run the Application (3 Terminals)
 
 ### TERMINAL 1 (BACKEND)
 python -m uvicorn backend.main:app --reload --port 8000
 
-### TERMINAL 2 (FRONTEND & TESTING)
+### TERMINAL 2 (BACKEND TESTING)
 #### Running Backend Automated Tests:
 
 All Tests:
@@ -60,11 +60,15 @@ pytest backend/tests/test_3_integration.py
 * Security Test:
 pytest backend/tests/test_4_security.py
 
-### Running Frontend Test & Launching App
+####  Launching App
 (run these commands on Terminal 2 (command prompt)): \
 cd frontend\
-npx playwright test tests/ui_test.spec.js \
 npm run dev
+
+### TERMINAL 3 (FRONTEND TESTING)
+(run these commands on Terminal 3(command prompt)):\
+cd frontend\
+npx playwright test tests/ui_test.spec.js
 
 
 
