@@ -1,16 +1,8 @@
-# Python
+node_modules/
 __pycache__/
 *.pyc
-.pytest_cache/
-venv/
-env/
-
-# Node / React
-node_modules/
-dist/
-.env
-
-# Playwright & Testing
 test-results/
 playwright-report/
-blob-report/
+.playwright-artifacts/
+.env
+.DS_Store

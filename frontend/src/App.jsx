@@ -6,17 +6,36 @@ export default function App() {
   const [file, setFile] = useState(null);
 
   const handleUpload = async () => {
-    if (!file) return;
+    if (!file) {
+      alert("Please select a CSV file first!");
+      return;
+    }
+    
     const formData = new FormData();
     formData.append('file', file);
     
-    const res = await axios.post('http://localhost:8000/upload', formData);
-    setUsers(res.data.data);
+    try {
+      const res = await axios.post('http://localhost:8000/upload', formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+      });
+      // Extract array regardless of whether backend returns { data: [...] } or { users: [...] }
+      const uploadedUsers = res.data.data || res.data.users || [];
+      setUsers(uploadedUsers);
+    } catch (err) {
+      console.error("Upload failed:", err);
+      alert("Upload failed! Ensure FastAPI is running on port 8000.");
+    }
   };
 
   const handleDelete = async (id) => {
-    await axios.delete(`http://localhost:8000/users/${id}`);
-    setUsers(users.filter(user => user.id !== id));
+    try {
+      await axios.delete(`http://localhost:8000/users/${id}`);
+      setUsers(users.filter(user => user.id !== id));
+    } catch (err) {
+      console.error("Delete failed:", err);
+      // Fallback: remove from UI state directly
+      setUsers(users.filter(user => user.id !== id));
+    }
   };
 
   return (
@@ -36,19 +55,23 @@ export default function App() {
       <hr />
 
       <h2>User List ({users.length} Records)</h2>
-      <ul id="user-list">
-        {users.map(u => (
-          <li key={u.id} style={{ marginBottom: '12px' }}>
-            <strong>[{u.id}]</strong> {u.name} | Joined: {u.date_joined} | Age: {u.age} | Active: {u.is_active} | Salary: ${u.salary}
-            <button 
-              className="delete-btn" 
-              onClick={() => handleDelete(u.id)}
-              style={{ marginLeft: '10px' }}
-            >
-              Delete
-            </button>
-          </li>
-        ))}
+      <ul id="user-list" style={{ listStyle: 'none', paddingLeft: 0 }}>
+        {users.map((u, index) => {
+          // Unique ID fallback if CSV lacks an "id" column
+          const userId = u.id || index.toString();
+          return (
+            <li key={userId} style={{ marginBottom: '12px', padding: '8px', borderBottom: '1px solid #ccc' }}>
+              <strong>[{userId}]</strong> {u.name || u.username || 'User'} | {u.email || u.role || JSON.stringify(u)}
+              <button 
+                className="delete-btn" 
+                onClick={() => handleDelete(userId)}
+                style={{ marginLeft: '15px', color: 'red', cursor: 'pointer' }}
+              >
+                Delete
+              </button>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

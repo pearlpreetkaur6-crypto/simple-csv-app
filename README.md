@@ -30,7 +30,9 @@ simple-csv-app/
 │       ├── test_1_unit.py        # Unit test for CSV parser
 │       ├── test_2_mocking.py     # Mocking controller test
 │       ├── test_3_integration.py # Multi-endpoint flow test
-│       └── test_4_security.py    # Security upload restriction test
+│       |── test_4_security.py    # Security upload restriction test
+|       └── test_5_edgecases.py   # Handles malfunctioned CSVs and non
+|                                   existent IDs
 ├── frontend/
 │   ├── src/                      # React frontend source code
 │   └── tests/
@@ -41,7 +43,7 @@ simple-csv-app/
 ## How to Run the Application (3 Terminals)
 
 ### TERMINAL 1 (BACKEND)
-python -m uvicorn backend.main:app --reload --port 8000
+uvicorn backend.main:app --reload --port 8000
 
 ### TERMINAL 2 (BACKEND TESTING)
 #### Running Backend Automated Tests:
@@ -59,16 +61,19 @@ pytest backend/tests/test_2_mocking.py
 pytest backend/tests/test_3_integration.py
 * Security Test:
 pytest backend/tests/test_4_security.py
+* Edge Cases Test:
+pytest backend/tests/test_5_edge_cases.py
 
 ####  Launching App
 (run these commands on Terminal 2 (command prompt)): \
 cd frontend\
-npm run dev
+npm run dev -- --port 5173
 
 ### TERMINAL 3 (FRONTEND TESTING)
 (run these commands on Terminal 3(command prompt)):\
 cd frontend\
-npx playwright test tests/ui_test.spec.js
+npx playwright test tests/ui_test.spec.js --headed
+
 
 
 

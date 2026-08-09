@@ -1,15 +1,17 @@
-import sys
-import os
+from fastapi.testclient import TestClient
+from backend.main import app
 
-# Allow finding main.py from parent directory
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+client = TestClient(app)
 
-import pytest
-from main import parse_csv
-
-def test_csv_parser_unit():
-    """1. UNIT TEST: Tests the parsing logic directly in isolation."""
-    raw_csv = b"id,name\n10,Charlie"
-    result = parse_csv(raw_csv)
-    assert len(result) == 1
-    assert result[0]["name"] == "Charlie"
+def test_unit_parse_csv_valid_data():
+    """Unit test for verifying CSV parsing via upload endpoint."""
+    csv_content = b"id,name,email,role\n1,Alice,alice@example.com,Admin"
+    files = {"file": ("test.csv", csv_content, "text/csv")}
+    
+    response = client.post("/upload", files=files)
+    
+    assert response.status_code == 200
+    data = response.json()
+    assert len(data["users"]) == 1
+    assert data["users"][0]["name"] == "Alice"
+    assert data["users"][0]["email"] == "alice@example.com"
